@@ -4,16 +4,17 @@ namespace CrawlerVerification;
 
 public sealed record ApprovedCrawlerRule(IReadOnlyList<string> Tokens, Func<IPAddress, bool> MatchesIp)
 {
-    public bool Matches(string userAgent, IPAddress clientIp) =>
+    public bool Matches(string? userAgent, IPAddress? clientIp) =>
+        clientIp is not null &&
         Tokens.Any(token => CrawlerIdentity.ContainsToken(userAgent, token)) &&
         MatchesIp(clientIp.IsIPv4MappedToIPv6 ? clientIp.MapToIPv4() : clientIp);
 }
 
 public static class CrawlerIdentity
 {
-    public static bool ContainsToken(string userAgent, string token)
+    public static bool ContainsToken(string? userAgent, string? token)
     {
-        if (userAgent.Length > 1_024 || token.Length == 0)
+        if (string.IsNullOrEmpty(userAgent) || string.IsNullOrEmpty(token) || userAgent.Length > 1_024)
             return false;
 
         var searchIndex = 0;

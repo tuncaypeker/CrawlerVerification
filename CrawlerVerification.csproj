@@ -3,5 +3,16 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <Version>0.2.0</Version>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Description>Verify search and AI crawlers using official, refreshed IP feeds and User-Agent tokens.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/tuncaypeker/CrawlerVerification</RepositoryUrl>
   </PropertyGroup>
+  <ItemGroup>
+    <None Update="README.md" Pack="true" PackagePath="/" />
+    <Compile Remove="tests/**/*.cs;AspNetCore/**/*.cs" />
+    <EmbeddedResource Remove="tests/**/*;AspNetCore/**/*" />
+    <None Remove="tests/**/*;AspNetCore/**/*" />
+  </ItemGroup>
 </Project>

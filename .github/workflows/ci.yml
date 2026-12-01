@@ -1,0 +1,13 @@
+name: build-and-test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet test tests/CrawlerVerification.Tests.csproj -c Release
+      - run: dotnet pack CrawlerVerification.csproj -c Release --no-build -o artifacts
+      - run: dotnet pack AspNetCore/CrawlerVerification.AspNetCore.csproj -c Release --no-build -o artifacts
